@@ -2,7 +2,7 @@ João
 
 ## Modelo entidade relacional:
 
-- Entidades são como classes, podem ser concretas ou asbtratas e são representadas por um **retângulo**. Seus atributos se represetam como um **círculo**.
+- Entidades são como classes, podem ser concretas ou asbtratas e são representadas por um **retângulo**. Seus atributos são representados com um **círculo**.
 
 - Relação é uma conexão lógica entre entidades, como métodos. É nomeada como um verbo. Podem ter atributos próprios e é representado por um diamante.
 
@@ -15,7 +15,7 @@ João
 ### Metodologia
 - Identificar entidades
 - Identificar atributos
-- Determinar a chave primária (um atributos que identifica a entidade de uma forma única) de cada entidade
+- Determinar a chave primária (um atributo que identifica a entidade de uma forma única, tipo um ID) de cada entidade
 - Identificar relações entre as entidades
 - Indique cardinalidade das entidades
 
