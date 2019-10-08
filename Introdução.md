@@ -19,6 +19,6 @@ João
 - Identificar relações entre as entidades
 - Indique cardinalidade das entidades
 
-
 ## Modelo relacional: 
-- 
+
+As entidades e relações se representam com tabelas. As tabelas contém seus atributos. Os detalhes são as chaves primárias e estrangeiras.
