@@ -1,4 +1,4 @@
-João
+Professor convidado - João
 
 ## Modelo entidade relacional:
 
@@ -21,4 +21,6 @@ João
 
 ## Modelo relacional: 
 
-As entidades e relações se representam com tabelas. As tabelas contém seus atributos. Os detalhes são as chaves primárias e estrangeiras.
+As entidades e relações se representam com tabelas. As tabelas contém seus atributos. Os detalhes são as chaves primárias (PK) e estrangeiras (FK). Chave estrangeira é uma coluna ou grupo de colunas que fazem referência a uma chave primária de outra tabela.
+
+Quando representa a relação e se atribui a chave estrangeira, quem fica com a chave estrangeira na relação de 1 para muitos é sempre a tabela de muitos. No caso de 1 para 1, não tem diferença.
