@@ -6,6 +6,7 @@
 - String vazia é diferente de NULL, então em campos NOT NULL ele aceita uma string vazia, mas não um null.
 - Para a foreign key, ele precisa ter o mesmo tipo de dado tanto na entidade de origem como na de destino
 - TEXT e DATE tem sempre aspas simples
+- LIKE é um operador usado para strings, usa-se "DIGITAL%" (com % significando qualquer coisa em qualquer quantidade) ou "ALUN_" (qualquer coisa em 1 caractere)
 
 ## Criação de tabelas
 
@@ -45,3 +46,25 @@ INSERT INTO Clientes(RG,Nome,Sobrenome) VALUES(
 );
 ```
 
+## Contabilizar a quantidade de registros de uma tabela
+
+```
+//conta especificamente a coluna (se eu tiver um nulo, ele não conta)
+//uma opção é contar uma chave primária
+SELECT COUNT(NomeDaTabela)
+FROM NomeDaTabela
+WHERE condição
+
+//conta a linha inteira
+SELECT COUNT(*)
+FROM NomeDaTabela
+WHERE condição
+
+```
+
+## Operações numéricas
+
+- SUM: soma
+- AVG: média
+- MAX: registros com valor máximo
+- MIN: registros com valor mínimo
