@@ -68,3 +68,17 @@ WHERE condição
 - AVG: média
 - MAX: registros com valor máximo
 - MIN: registros com valor mínimo
+
+## Agrupamento de registros
+
+```
+SELECT funcao(ColunaX), ColunaY
+FROM NomeDaTabela
+GROUP BY ColunaY
+```
+
+Para filtrar o resultado de um grupo
+```
+HAVING condição
+//executada após agrupar - é diferente do where, que é executado antes
+```
