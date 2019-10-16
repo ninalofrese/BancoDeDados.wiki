@@ -82,3 +82,32 @@ Para filtrar o resultado de um grupo
 HAVING condição
 //executada após agrupar - é diferente do where, que é executado antes
 ```
+
+## União de tabelas (JOIN)
+- Inner Join pega somente o que há em comum entre 2 tabelas
+- Left Join pega o que há na primeira tabela e o que há em comum entre a 1a e a 2a, mas não pega o que é exclusivo da segunda
+- Right join faz o contrário que o left join, mas é pouco utilizado
+
+
+```
+//INNER JOIN (método 1)
+SELECT C.SKU, C.RG, Cli.Sobrenome
+FROM Compras AS C, Clientes AS Cli
+WHERE C.RG == Cli.RG
+
+//INNER JOIN (método 2)
+SELECT * FROM T1 as A
+INNERJOIN T2 as B 
+ON A.ID = B.T1_ID
+
+```
+
+## Copiar dados
+
+```
+INSERT INTO T1_COPIA
+SELECT C1,C2 (ou *)
+FROM T1
+
+SELECT * FROM T1 WHERE C1 IN (SELECT ID FROM T2)
+```
