@@ -7,6 +7,7 @@
 - Para a foreign key, ele precisa ter o mesmo tipo de dado tanto na entidade de origem como na de destino
 - TEXT e DATE tem sempre aspas simples
 - LIKE é um operador usado para strings, usa-se "DIGITAL%" (com % significando qualquer coisa em qualquer quantidade) ou "ALUN_" (qualquer coisa em 1 caractere)
+- DISTINCT traz itens que não se repetem e é usado depois do SELECT
 
 ## Criação de tabelas
 
