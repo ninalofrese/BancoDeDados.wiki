@@ -1,7 +1,6 @@
 ## Java 8
 
-### Lambda
-- Lambda pega uma interface e comprime o código, resultando em menos linhas
+Para usar o Java 8, é preciso configurar o compilador do Gradle para usar a versão.
 
 ```
 //colocar no build.gradle do app, depois de buildOptions
@@ -10,6 +9,9 @@ compileOptions {
     targetCompatibility JavaVersion.VERSION_1_8
 }
 ```
+
+### [Lambda](https://www.devmedia.com.br/como-usar-funcoes-lambda-em-java/32826)
+- Lambda pega uma interface e comprime o código, resultando em menos linhas. O código nem sempre é tão legível, mas ele diminui a quantidade de código para algumas funções, como Listeners e Threads.
 
 ### Streams
 Encadeiam as operações.
