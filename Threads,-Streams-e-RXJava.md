@@ -76,6 +76,16 @@ Observable<String> stringObservable = Observable.create(emitter -> {
                     return nome;
                 })
                 .filter(nome -> nome.equals("Nina"))
+                .subscribeOn(Schedulers.io()) // subscribeOn, indica em que Thread será realizado o trabalho
+                .observeOn(AndroidSchedulers.mainThread()) //observeOn. indica em Thread será mostrado os dados apos serem 
+                buscados/processados
+                .doOnSubscribe(disposable -> { // doOnSubscribe, acontece sempre que o observable começa a emitor os 
+                eventos
+                    // loading = true
+                })
+                .doAfterTerminate(() -> { // doAfterTerminate, acontece sempre que o Observable acabou de emitir os eventos
+                    // loading = false
+                })
                 .subscribe(s -> { //OBSERVER
                     //sucesso
                     System.out.println(s); 
