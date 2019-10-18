@@ -1,0 +1,70 @@
+## Java 8
+- Lambda pega uma interface e comprime o código, resultando em menos linhas
+
+### Streams
+Encadeiam as operações.
+
+## Threads
+Gerencia o uso de recursos das ações do aplicativo. Geralmente é recomendável ter 2 threads, e pode até ter mais, por meio do WorkManager, do Jetpack. Threads são assíncronas e têm ciclo de vida.
+
+- UI Thread: jamais pode ser bloqueada para que as imagens e animações possam ser carregadas. Não se faz acesso ao banco na UI Thread.
+- Background Thread: faz o trabalho pesado de processar as coisas pesadas e deixá-las mais leves, para que sejam depois executadas na UI Thread.
+
+> Pesquisar o Jetpack do Android
+
+## ReactiveX - reactivex.io
+Implementação responsiva de eventos, é um framework. Precisa ser responsivo, resiliente, elástico e orientado a mensagem.
+
+### RXJava
+
+- **Observable**: Envia os eventos. Exemplo: torre do celular
+- **Operator**: Ele pode transformar os dados, intermediando tudo. Exemplo: outra torre de celular ou um hacker
+- **Observer**: Responde aos eventos recebidos. Exemplo: celular
+- **Subscriber**: Exemplo: operadora
+
+```
+Observable.range(0,100) //OBSERVABLE
+            .map(numero -> numero * 2) //OPERADOR
+            .subscribe(integer -> { //OBSERVER
+                System.out.println(integer); //caso acerte/ onNext
+            }, throwable -> { //caso erre/ onError
+                System.out.println("Error" + throwable.getMessage());
+            }, () -> { //quando completa/ onComplete
+
+            });
+```
+- Cold/Lazy Observer: quando não há observer/subscribe
+- Observable.just: quando há poucos itens ou eventos para emitir
+- Observable.range: emite um intervalo de itens
+- Observable.fromIterable: emite os itens do array
+- Observable.create: seta os itens de emissão do Observable.
+
+```
+Observable<String> stringObservable = Observable.create(emitter -> {
+            //corpo do método, com uso do Lambda
+            emitter.onNext("Tairo");
+            emitter.onNext("João");
+            emitter.onNext("Jéssica");
+            emitter.onComplete();
+        });
+
+        stringObservable
+                .map(nome ->{
+                    if(nome.equals("João")){
+                        nome = "Jessica";
+                    }
+                    return nome;
+                })
+                .filter(nome -> nome.equals("Nina"))
+                .subscribe(s -> { //OBSERVER
+                    //sucesso
+                    System.out.println(s); 
+                }, throwable -> { 
+                    //falha
+                    System.out.println("Error" + throwable.getMessage());
+                }, () -> {
+                    //completou
+                });
+```
+
+
