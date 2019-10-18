@@ -1,5 +1,15 @@
 ## Java 8
+
+### Lambda
 - Lambda pega uma interface e comprime o código, resultando em menos linhas
+
+```
+//colocar no build.gradle do app, depois de buildOptions
+compileOptions {
+    sourceCompatibility JavaVersion.VERSION_1_8
+    targetCompatibility JavaVersion.VERSION_1_8
+}
+```
 
 ### Streams
 Encadeiam as operações.
@@ -16,6 +26,12 @@ Gerencia o uso de recursos das ações do aplicativo. Geralmente é recomendáve
 Implementação responsiva de eventos, é um framework. Precisa ser responsivo, resiliente, elástico e orientado a mensagem.
 
 ### RXJava
+
+```
+//Colocar no build.gradle
+implementation "io.reactivex.rxjava2:rxjava:2.1.9"
+implementation "io.reactivex.rxjava2:rxandroid:2.0.2"
+```
 
 - **Observable**: Envia os eventos. Exemplo: torre do celular
 - **Operator**: Ele pode transformar os dados, intermediando tudo. Exemplo: outra torre de celular ou um hacker
