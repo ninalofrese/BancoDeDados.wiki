@@ -51,11 +51,13 @@ Observable.range(0,100) //OBSERVABLE
 
             });
 ```
-- Cold/Lazy Observer: quando não há observer/subscribe
-- Observable.just: quando há poucos itens ou eventos para emitir
-- Observable.range: emite um intervalo de itens
-- Observable.fromIterable: emite os itens do array
-- Observable.create: seta os itens de emissão do Observable.
+
+- Cold/Lazy Observer: não emitem eventos enquanto não tiverem atrelado a um subscriber, ou seja, se não tiver ninguém observando eles, eles não fazem nada.
+- Observable.just: quando há poucos itens ou eventos para emitir (até 10)
+- Observable.range: emite uma sequência de inteiros em um intervalo especificado
+- Observable.fromIterable: emite a partir de uma lista, como `Observable.fromIterable(Arrays.asList("Tairo", "Jessica", "João"))`
+- Observable.error: emite eventos de erro, como `Observable.error(new NullPointerException("Não pode ser nulo"));`
+- Observable.create: é uma forma mais dinâmica de criar observables mais complexos.
 
 ```
 Observable<String> stringObservable = Observable.create(emitter -> {
@@ -85,4 +87,19 @@ Observable<String> stringObservable = Observable.create(emitter -> {
                 });
 ```
 
+#### OPERADORES
 
+- filter: filtra os eventos baseados em uma condição
+- map: mapeia cada evento, podendo alterar o seu valor
+- skip: pula os eventos 
+- flatmap: é usado depois da emissão de um evento, quando quero retornar um novo observable
+
+```
+Observable<String> stringObservable = Observable.just("Aqui é um teste com flatmap");
+    Observable.just(10)
+        .flatMap(numero -> {
+            System.out.println("Nostrando o número: " + numero);
+            return stringObservable;
+        })
+        .subscribe(System.out::println);
+```
