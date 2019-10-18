@@ -12,6 +12,7 @@ compileOptions {
 
 ### [Lambda](https://www.devmedia.com.br/como-usar-funcoes-lambda-em-java/32826)
 - Lambda pega uma interface e comprime o código, resultando em menos linhas. O código nem sempre é tão legível, mas ele diminui a quantidade de código para algumas funções, como Listeners e Threads.
+- O atalho `Ctrl + Space` ajuda muito no desenvolvimento com Lambda, trazendo autocompletes. 
 
 ### Streams
 Encadeiam as operações.
