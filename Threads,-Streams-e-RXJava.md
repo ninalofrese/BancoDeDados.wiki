@@ -156,6 +156,8 @@ Observable<String> stringObservable = Observable.just("Aqui é um teste com flat
 
 Quando um Observable está emitindo itens mais rápido do que o operador ou um subscriber pode consumir.
 
+[Exemplos práticos](https://www.nurkiewicz.com/2017/08/generating-backpressure-aware-streams.html)
+
 ***
 
 ## Links úteis
@@ -165,3 +167,4 @@ Quando um Observable está emitindo itens mais rápido do que o operador ou um s
 - [RX Java com Kotlin, mas com vários exemplos bacanas](https://medium.com/@nglauber/introdução-ao-rx-java-com-kotlin-90c58d184c6b)
 - [Caso de uso de backpressure da Uber](https://imasters.com.br/android/desmistificando-o-backpressure-do-rxjava-no-app-android-da-uber)
 - https://java.docow.com/22134/qual-e-a-diferenca-entre-observable-e-flowable-no-rxjava-2-0.html
+- https://proandroiddev.com/rxjava-backpressure-and-why-you-should-care-369c5242c9e6
