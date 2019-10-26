@@ -15,7 +15,7 @@ compileOptions {
 - O atalho `Ctrl + Space` ajuda muito no desenvolvimento com Lambda, trazendo autocompletes. 
 
 ### Streams
-Encadeiam as operações.
+São fluxos de dados que encadeiam as operações. É uma sequência de eventos ordenados no tempo.
 
 ## Threads
 Gerencia o uso de recursos das ações do aplicativo. Geralmente é recomendável ter 2 threads, e pode até ter mais, por meio do WorkManager, do Jetpack. Threads são assíncronas e têm ciclo de vida.
@@ -23,7 +23,34 @@ Gerencia o uso de recursos das ações do aplicativo. Geralmente é recomendáve
 - UI Thread: jamais pode ser bloqueada para que as imagens e animações possam ser carregadas. Não se faz acesso ao banco na UI Thread.
 - Background Thread: faz o trabalho pesado de processar as coisas pesadas e deixá-las mais leves, para que sejam depois executadas na UI Thread.
 
-> Pesquisar o Jetpack do Android
+### Schedulers
+
+Determinam a thread em que o emissor emitirá seu fluxo de dados e a thread em que os Observers consumirão essas informações. São passados pelo `subscribeOn` e `observeOn`, dentro do RXJava.
+
+### Transformers
+
+Para evitar ter que utilizar várias vezes o subscribeOn e o observeOn, podemos criar um ObservableTransformer e utiliza-lo com o método compose.
+
+```
+//KOTLIN
+fun <T> applyObservableAsync(): ObservableTransformer<T, T> {
+    return ObservableTransformer { observable -> 
+        observable
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+    }
+}
+```
+...
+Observable.just("a", "b", "c")
+    .compose(applyObservableAsync())
+    .subscribe { letra-> print(letra) }
+
+## Programação reativa
+
+É um modelo de programação sobre streams, potencialmente assíncronos, em combinação com consumo/roteamento de eventos e propagação de estado. Os objetos observáveis são a porta de entrada do programa e um dos pilares deste modelo é que os streams podem ser criados a partir de qualquer coisa (variáveis, entrada de dados, propriedades da aplicação, eventos de UI ou entradas de aplicações externas). Ainda assim, o código de manipulação destes eventos é o mesmo, independente da origem. O stream passa a ser a abstração de uma origem de dados potencialmente, e principalmente, assíncronos, que emite valores de forma contínua, sobre os quais você pode reagir de acordo.
+
+Uma vez vinculado à fonte de dados (o Observable), o stream poderá emitir 3 eventos: `onNext` (algum valor), `onError` (algum erro) e `onCompleted` (quando o stream for concluído). 
 
 ## ReactiveX - reactivex.io
 Implementação responsiva de eventos, é um framework. Precisa ser responsivo, resiliente, elástico e orientado a mensagem.
@@ -40,6 +67,7 @@ implementation "io.reactivex.rxjava2:rxandroid:2.0.2"
 - **Operator**: Ele pode transformar os dados, intermediando tudo. Exemplo: outra torre de celular ou um hacker
 - **Observer**: Responde aos eventos recebidos. Exemplo: celular
 - **Subscriber**: Exemplo: operadora
+- **Cold/Lazy Observer**: não emitem eventos enquanto não tiverem atrelado a um subscriber, ou seja, se não tiver ninguém observando eles, eles não fazem nada.
 
 ```
 Observable.range(0,100) //OBSERVABLE
@@ -53,12 +81,19 @@ Observable.range(0,100) //OBSERVABLE
             });
 ```
 
-- Cold/Lazy Observer: não emitem eventos enquanto não tiverem atrelado a um subscriber, ou seja, se não tiver ninguém observando eles, eles não fazem nada.
-- Observable.just: quando há poucos itens ou eventos para emitir (até 10)
-- Observable.range: emite uma sequência de inteiros em um intervalo especificado
-- Observable.fromIterable: emite a partir de uma lista, como `Observable.fromIterable(Arrays.asList("Tairo", "Jessica", "João"))`
-- Observable.error: emite eventos de erro, como `Observable.error(new NullPointerException("Não pode ser nulo"));`
+#### [Operadores](http://reactivex.io/documentation/operators.html)
+
+Existem várias categorias de operadores para lidar com os Observables. São várias categorias que criam, transformam, filtram, combinam, lidam com erros e muitos outros.
+
+##### Operadores de criação
+
 - Observable.create: é uma forma mais dinâmica de criar observables mais complexos.
+- Observable.just: cria um Observable que emite um item em particular.
+- Observable.range: cria um Observable que emite um intervalo de inteiros sequenciais.
+- Observable.fromIterable: converte de uma lista para Observable. Ex.: `Observable.fromIterable(Arrays.asList("Tairo", "Jessica", "João"))`. O `from` aceita vários tipos de dados para fazer a conversão.
+- Observable.defer: Cria um observable que só começará a emitir os items passados como parâmetro(s) assim que hover um Observer que esteja subscrito a ele.
+
+- Observable.error: emite eventos de erro, como `Observable.error(new NullPointerException("Não pode ser nulo"));`
 
 ```
 Observable<String> stringObservable = Observable.create(emitter -> {
@@ -98,12 +133,12 @@ Observable<String> stringObservable = Observable.create(emitter -> {
                 });
 ```
 
-#### OPERADORES
+#### Outros operadores populares
 
-- filter: filtra os eventos baseados em uma condição
-- map: mapeia cada evento, podendo alterar o seu valor
-- skip: pula os eventos 
-- flatmap: é usado depois da emissão de um evento, quando quero retornar um novo observable
+- filter: filtra os eventos baseados em uma condição (é um dos operadores de filtragem)
+- map: mapeia cada evento, podendo alterar o seu valor (é um dos operadores de transformação)
+- skip: pula os eventos (operador de filtro)
+- flatmap: transforma os itens emitidos por um Observable em Observables, depois ajunta essas emissões em um único Observable. É usado depois da emissão de um evento, quando quero retornar um novo observable
 
 ```
 Observable<String> stringObservable = Observable.just("Aqui é um teste com flatmap");
@@ -114,3 +149,19 @@ Observable<String> stringObservable = Observable.just("Aqui é um teste com flat
         })
         .subscribe(System.out::println);
 ```
+
+#### Flowable
+
+É um aprimoramento do Observable lançado na versão 2 do RXJava. A diferença para o Observable é que tem suporte a [**backpressure**](https://github.com/ReactiveX/RxJava/wiki/Backpressure).
+
+Quando um Observable está emitindo itens mais rápido do que o operador ou um subscriber pode consumir.
+
+***
+
+## Links úteis
+
+- https://elo7.dev/programacao-reativa/
+- https://medium.com/google-developer-experts/reactive-programming-para-desenvolvedores-android-part-2-7cda0679b9
+- [RX Java com Kotlin, mas com vários exemplos bacanas](https://medium.com/@nglauber/introdução-ao-rx-java-com-kotlin-90c58d184c6b)
+- [Caso de uso de backpressure da Uber](https://imasters.com.br/android/desmistificando-o-backpressure-do-rxjava-no-app-android-da-uber)
+- https://java.docow.com/22134/qual-e-a-diferenca-entre-observable-e-flowable-no-rxjava-2-0.html
