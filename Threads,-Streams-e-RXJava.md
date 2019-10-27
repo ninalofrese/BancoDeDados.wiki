@@ -174,3 +174,4 @@ Observable<String> stringObservable = Observable.just("Aqui é um teste com flat
 - [Por que estou usando RX Java na minha aplicação Android?](https://medium.com/movile-tech/por-que-estou-usando-rxjava-na-minha-aplicação-android-47dc2fd21623)
 - https://java.docow.com/22134/qual-e-a-diferenca-entre-observable-e-flowable-no-rxjava-2-0.html
 - https://proandroiddev.com/rxjava-backpressure-and-why-you-should-care-369c5242c9e6
+- https://elo7.dev/programacao-reativa-parte-3/
