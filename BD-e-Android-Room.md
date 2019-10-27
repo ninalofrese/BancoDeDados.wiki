@@ -14,6 +14,14 @@ Considerações importantes sobre o Android Room:
 - O banco de dados é uma forma de salvar localmente dados, principalmente quando não há internet. Isso não significa que todos os dados devam ser salvos no banco, assim como nem todas as colunas de uma entidade precisam ser registradas no banco de dados
 - É possível ter vários bancos de dados, o que pode simplificar implementações mais complexas
 
+Implementar no build.gradle do app
+
+```
+implementation "android.arch.persistence.room:runtime:1.1.1"
+annotationProcessor "android.arch.persistence.room:compiler:1.1.1"
+implementation "android.arch.persistence.room:rxjava2:1.1.1"
+```
+
 ### ID
 
 O id pode ser autogerado pelo SQLite, ao invés de criar métodos para isso. Por isso, o ID nunca deve estar no construtor da entidade, e deve ter a anotação `@PrimaryKey(autoGenerate = true)`. Também tem algumas [considerações sobre o tipo de dados](https://developer.android.com/reference/android/arch/persistence/room/PrimaryKey.html#autoGenerate()): se o tipo de dado for **int** ou **long**, ele tratará o 0 como não definido enquanto insere o registro no banco. Caso o tipo seja **Integer** ou **Long**, ele tratará null como não definido enquanto insere o registro no banco.
