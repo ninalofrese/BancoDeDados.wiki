@@ -17,6 +17,8 @@ compileOptions {
 ### Streams
 São fluxos de dados que encadeiam as operações. É uma sequência de eventos ordenados no tempo.
 
+[Entendendo a Stream API do Java 8](http://www.matera.com/blog/post/entendendo-a-stream-api-do-java-8)
+
 ## Threads
 Gerencia o uso de recursos das ações do aplicativo. Geralmente é recomendável ter 2 threads, e pode até ter mais, por meio do WorkManager, do Jetpack. Threads são assíncronas e têm ciclo de vida.
 
@@ -49,6 +51,7 @@ Observable.just("a", "b", "c")
 ## Programação reativa
 
 É um modelo de programação sobre streams, potencialmente assíncronos, em combinação com consumo/roteamento de eventos e propagação de estado. Os objetos observáveis são a porta de entrada do programa e um dos pilares deste modelo é que os streams podem ser criados a partir de qualquer coisa (variáveis, entrada de dados, propriedades da aplicação, eventos de UI ou entradas de aplicações externas). Ainda assim, o código de manipulação destes eventos é o mesmo, independente da origem. O stream passa a ser a abstração de uma origem de dados potencialmente, e principalmente, assíncronos, que emite valores de forma contínua, sobre os quais você pode reagir de acordo.
+O **manifesto reativo** é baseado em 4 características principais: responsivo, resiliente, elástico e orientado a mensagens.
 
 Uma vez vinculado à fonte de dados (o Observable), o stream poderá emitir 3 eventos: `onNext` (algum valor), `onError` (algum erro) e `onCompleted` (quando o stream for concluído). 
 
@@ -152,9 +155,11 @@ Observable<String> stringObservable = Observable.just("Aqui é um teste com flat
 
 #### Flowable
 
-É um aprimoramento do Observable lançado na versão 2 do RXJava. A diferença para o Observable é que tem suporte a [**backpressure**](https://github.com/ReactiveX/RxJava/wiki/Backpressure).
+É um aprimoramento do Observable lançado na versão 2 do RXJava. A diferença para o Observable é que tem suporte a [**backpressure**](https://github.com/ReactiveX/RxJava/wiki/Backpressure). O backpressure (ou contrapressão) é quando um Observable está emitindo itens mais rápido do que o operador ou um subscriber pode consumir. É uma forma mais estável de lidar com grandes streams. O backpressure pode ser tratado de várias maneiras. Algumas delas:
 
-Quando um Observable está emitindo itens mais rápido do que o operador ou um subscriber pode consumir.
+- **onBackPressureDrop**: os eventos que não puderem ser consumidos serão descartados.
+- **onBackPressureBuffer**: este operador permite a configuração de um limite de tamanho para um buffer armazenar todos os eventos emitidos, mas não consumidos. Caso o buffer fique cheio, o Observable será finalizado com um erro.
+- **onBackPressureLatest**: armazena os eventos mais recentemente publicados até que o consumidor seja capaz de consumi-los.
 
 [Exemplos práticos](https://www.nurkiewicz.com/2017/08/generating-backpressure-aware-streams.html)
 
@@ -166,5 +171,6 @@ Quando um Observable está emitindo itens mais rápido do que o operador ou um s
 - https://medium.com/google-developer-experts/reactive-programming-para-desenvolvedores-android-part-2-7cda0679b9
 - [RX Java com Kotlin, mas com vários exemplos bacanas](https://medium.com/@nglauber/introdução-ao-rx-java-com-kotlin-90c58d184c6b)
 - [Caso de uso de backpressure da Uber](https://imasters.com.br/android/desmistificando-o-backpressure-do-rxjava-no-app-android-da-uber)
+- [Por que estou usando RX Java na minha aplicação Android?](https://medium.com/movile-tech/por-que-estou-usando-rxjava-na-minha-aplicação-android-47dc2fd21623)
 - https://java.docow.com/22134/qual-e-a-diferenca-entre-observable-e-flowable-no-rxjava-2-0.html
 - https://proandroiddev.com/rxjava-backpressure-and-why-you-should-care-369c5242c9e6
