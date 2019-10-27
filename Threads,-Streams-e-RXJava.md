@@ -158,8 +158,23 @@ Observable<String> stringObservable = Observable.just("Aqui é um teste com flat
 É um aprimoramento do Observable lançado na versão 2 do RXJava. A diferença para o Observable é que tem suporte a [**backpressure**](https://github.com/ReactiveX/RxJava/wiki/Backpressure). O backpressure (ou contrapressão) é quando um Observable está emitindo itens mais rápido do que o operador ou um subscriber pode consumir. É uma forma mais estável de lidar com grandes streams. O backpressure pode ser tratado de várias maneiras. Algumas delas:
 
 - **onBackPressureDrop**: os eventos que não puderem ser consumidos serão descartados.
-- **onBackPressureBuffer**: este operador permite a configuração de um limite de tamanho para um buffer armazenar todos os eventos emitidos, mas não consumidos. Caso o buffer fique cheio, o Observable será finalizado com um erro.
+- **onBackPressureBuffer**: este operador permite a configuração de um limite de tamanho para um buffer armazenar todos os eventos emitidos, mas não consumidos. Caso o buffer fique cheio, o Observable será finalizado com um erro (é a estratégia padrão).
 - **onBackPressureLatest**: armazena os eventos mais recentemente publicados até que o consumidor seja capaz de consumi-los.
+
+Além de chamar estes métodos, você pode ter uma outra estratégia quando um `onBackPressureBuffer` encher. `DROP_OLDEST` ou `DROP_LATEST` são formas dinâmicas de aplicar.
+
+```
+import io.reactivex.BackpressureOverflowStrategy;
+
+Flowable
+  .range(0, 10_000)
+  .onBackpressureBuffer(
+    1000, 
+    () -> {}, BackpressureOverflowStrategy.DROP_OLDEST)
+  .observeOn(Schedulers.computation())
+  .subscribe(System.out::println, Throwable::printStackTrace);
+```
+- https://www.tomaszezula.com/2018/11/26/rxjava-leveraging-back-pressure/
 
 [Exemplos práticos](https://www.nurkiewicz.com/2017/08/generating-backpressure-aware-streams.html)
 
@@ -173,6 +188,6 @@ Observable<String> stringObservable = Observable.just("Aqui é um teste com flat
 - [Caso de uso de backpressure da Uber](https://imasters.com.br/android/desmistificando-o-backpressure-do-rxjava-no-app-android-da-uber)
 - [Por que estou usando RX Java na minha aplicação Android?](https://medium.com/movile-tech/por-que-estou-usando-rxjava-na-minha-aplicação-android-47dc2fd21623)
 - https://java.docow.com/22134/qual-e-a-diferenca-entre-observable-e-flowable-no-rxjava-2-0.html
-- https://www.tomaszezula.com/2018/11/26/rxjava-leveraging-back-pressure/
+
 - https://proandroiddev.com/rxjava-backpressure-and-why-you-should-care-369c5242c9e6
 - https://elo7.dev/programacao-reativa-parte-3/
