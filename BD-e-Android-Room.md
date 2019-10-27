@@ -143,7 +143,7 @@ public interface EmpresaDepartamentosDao{
     EmpresaETodosDepartamentos loadCompanyAllDepartments(long companyId);
 ```
 
-### TypeConverters
+### @TypeConverters
 
 Apesar das entidades suportarem vários tipos de dados, nem todos são iguais na representação do banco de dados. Um exemplo clássico são datas, que são representadas de jeitos diferentes no SQL e no Java. Para tipos de dados não suportados pelo banco de dados, usamos @TypeConverter . Outro exemplo é usar Gson com Parcelable para salvar um objeto inteiro no DB.
 
