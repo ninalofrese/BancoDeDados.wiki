@@ -22,6 +22,62 @@ annotationProcessor "android.arch.persistence.room:compiler:1.1.1"
 implementation "android.arch.persistence.room:rxjava2:1.1.1"
 ```
 
+### Database
+
+```
+@androidx.room.Database(entities = {Tarefa.class}, version = 2, exportSchema = false)
+@TypeConverters(Converter.class)
+public abstract class Database extends RoomDatabase {
+
+    private static volatile Database INSTANCE;
+
+    public abstract TarefaDao tarefaDao();
+
+    public static Database getDatabase(Context context) {
+        if (INSTANCE == null) {
+            synchronized (Database.class) {
+                if (INSTANCE == null) {
+                    INSTANCE = Room.databaseBuilder(context, Database.class, "tarefas_db")
+                            .fallbackToDestructiveMigration()
+                            .build();
+                }
+            }
+        }
+        return INSTANCE;
+    }
+}
+```
+
+### DAO
+
+```
+@Dao
+public interface TarefaDao {
+
+    @Insert
+    void insereTarefa(Tarefa tarefa);
+
+    @Update
+    void updateTarefa(Tarefa tarefa);
+
+    @Delete
+    void excluirTarefa(Tarefa tarefa);
+
+    @Query("SELECT * FROM tarefas")
+    Observable<List<Tarefa>> getAllTarefas();
+
+    @Query("SELECT * FROM tarefas ORDER BY id DESC LIMIT 5")
+    Observable<List<Tarefa>> last5Tarefas();
+
+    @Query("DELETE FROM tarefas")
+    public void nukeTable();
+
+    @Query("UPDATE tarefas SET complete = :complete WHERE id = :id")
+    void updateComplete(long id, boolean complete);
+
+}
+```
+
 ### ID
 
 O id pode ser autogerado pelo SQLite, ao invés de criar métodos para isso. Por isso, o ID nunca deve estar no construtor da entidade, e deve ter a anotação `@PrimaryKey(autoGenerate = true)`. Também tem algumas [considerações sobre o tipo de dados](https://developer.android.com/reference/android/arch/persistence/room/PrimaryKey.html#autoGenerate()): se o tipo de dado for **int** ou **long**, ele tratará o 0 como não definido enquanto insere o registro no banco. Caso o tipo seja **Integer** ou **Long**, ele tratará null como não definido enquanto insere o registro no banco.
