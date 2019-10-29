@@ -5,7 +5,7 @@
 Suas camadas são representadas por 3 componentes:
 
 - **Entidades:** Classes modelos que formam as tabelas
-- **Dao (Data Access Object):** Interfaces utilizadas para manipular as operações no banco
+- **Dao (Data Access Object):** Interfaces utilizadas para manipular as operações no banco (essas operações são chamadas de CRUD)
 - **Database:** é uma classe abstrata do Banco de Dados. Ela será responsável por fazer o controle do banco de dados.
 
 Considerações importantes sobre o Android Room:
