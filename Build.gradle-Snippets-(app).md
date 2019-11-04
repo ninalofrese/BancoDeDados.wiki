@@ -22,6 +22,14 @@ annotationProcessor "android.arch.persistence.room:compiler:1.1.1"
 implementation "android.arch.persistence.room:rxjava2:1.1.1"
 ```
 
+## Retrofit
+
+```
+implementation "com.squareup.retrofit2:adapter-rxjava2:2.3.0"
+implementation "com.squareup.retrofit2:retrofit:2.4.0"
+implementation "com.squareup.okhttp3:logging-interceptor:3.4.1"
+```
+
 ## ViewModel e LiveData
 
 ```
@@ -34,4 +42,18 @@ implementation "androidx.lifecycle:lifecycle-reactivestreams:2.0.0"
 
 ```
 implementation "com.google.code.gson:gson:2.8.5"
+implementation "com.squareup.retrofit2:converter-gson:2.4.0"
+```
+
+## Facebook Stetho
+
+```
+implementation "com.facebook.stetho:stetho:1.5.0"
+implementation "com.facebook.stetho:stetho-okhttp3:1.5.0"
+```
+
+## Picasso
+
+```
+implementation 'com.squareup.picasso:picasso:2.71828'
 ```
