@@ -43,10 +43,6 @@ fun <T> applyObservableAsync(): ObservableTransformer<T, T> {
     }
 }
 ```
-...
-Observable.just("a", "b", "c")
-    .compose(applyObservableAsync())
-    .subscribe { letra-> print(letra) }
 
 ## Programação reativa
 
@@ -83,6 +79,8 @@ Observable.range(0,100) //OBSERVABLE
 
             });
 ```
+
+> O RXJava é mais utilizado na camada de ViewModel, conforme exemplo acima. Em repository ou data é usado como tipo de retorno (Observable ou Flowable)
 
 #### [Operadores](http://reactivex.io/documentation/operators.html)
 
@@ -135,6 +133,8 @@ Observable<String> stringObservable = Observable.create(emitter -> {
                     //completou
                 });
 ```
+
+> Diferenças entre `doOnTerminate()` e `doAfterTerminate()`: O `doOnTerminate()` acontece antes do onComplete ou do onError. O `doAfterTerminate()` acontece depois.
 
 #### Outros operadores populares
 
