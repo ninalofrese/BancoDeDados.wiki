@@ -25,6 +25,8 @@ Gerencia o uso de recursos das ações do aplicativo. Geralmente é recomendáve
 - UI Thread: jamais pode ser bloqueada para que as imagens e animações possam ser carregadas. Não se faz acesso ao banco na UI Thread.
 - Background Thread: faz o trabalho pesado de processar as coisas pesadas e deixá-las mais leves, para que sejam depois executadas na UI Thread.
 
+> As threads são utilizadas para evitar o ANR (Android Not Responding)
+
 ### Schedulers
 
 Determinam a thread em que o emissor emitirá seu fluxo de dados e a thread em que os Observers consumirão essas informações. São passados pelo `subscribeOn` e `observeOn`, dentro do RXJava.
