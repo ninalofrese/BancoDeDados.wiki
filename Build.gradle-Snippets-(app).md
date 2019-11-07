@@ -40,3 +40,12 @@ implementation "com.facebook.stetho:stetho-okhttp3:1.5.0"
 /*########################### Picasso ######################################*/
 implementation 'com.squareup.picasso:picasso:2.71828'
 ```
+
+**Android Retrofit**
+
+Caso use o Android Retrofit, precisa permitir que o app acesse a internet, adicionando o código abaixo dentro de `<manifest>` no AndroidManifest.xml.
+
+```
+<uses-permission android:name="android.permission.INTERNET"/>
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+```
