@@ -177,6 +177,7 @@ Flowable
   .subscribe(System.out::println, Throwable::printStackTrace);
 ```
 - https://www.tomaszezula.com/2018/11/26/rxjava-leveraging-back-pressure/
+- [Mais sobre RX Java e considerações sobre Flowable](https://medium.com/androiddevelopers/room-rxjava-acb0cd4f3757)
 
 [Exemplos práticos](https://www.nurkiewicz.com/2017/08/generating-backpressure-aware-streams.html)
 
