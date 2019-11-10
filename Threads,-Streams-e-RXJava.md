@@ -168,14 +168,21 @@ Além de chamar estes métodos, você pode ter uma outra estratégia quando um `
 ```
 import io.reactivex.BackpressureOverflowStrategy;
 
-Flowable
-  .range(0, 10_000)
-  .onBackpressureBuffer(
-    1000, 
-    () -> {}, BackpressureOverflowStrategy.DROP_OLDEST)
-  .observeOn(Schedulers.computation())
-  .subscribe(System.out::println, Throwable::printStackTrace);
+//Teste de flowable
+        //Ele despreza tudo entre 128 e 98999 - ou seja, guarda um buffer dos 1000 mais recentes
+        Flowable.range(0, 100_000)
+                .onBackpressureBuffer(
+                        1000,
+                        () -> {
+                        }, BackpressureOverflowStrategy.DROP_OLDEST)
+                .observeOn(Schedulers.computation())
+                .subscribe(integer -> {
+                    Log.wtf("FLOW", integer.toString());
+                }, throwable -> {
+                    Log.wtf("FLOW", "Erro " + throwable.getMessage());
+                });
 ```
+
 - https://www.tomaszezula.com/2018/11/26/rxjava-leveraging-back-pressure/
 - [Mais sobre RX Java e considerações sobre Flowable](https://medium.com/androiddevelopers/room-rxjava-acb0cd4f3757)
 
